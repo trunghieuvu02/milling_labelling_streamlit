@@ -30,10 +30,19 @@ st.dataframe(df)
 st.write("---")
 st.write("### Review & Label Rows by Description")
 
-# 4️⃣ Loop over each sample, show Description + Active/Not Milling buttons
+# 4️⃣ Loop over each sample, show Description, Model Prediction + Active/Not Milling buttons
 for idx, row in df.iterrows():
     st.markdown(f"**Row {idx + 1} Description:**")
     st.write(row.get("Description", ""))
+
+    # Display model prediction highlighted
+    pred_col = "result"  # change if your prediction column differs
+    prediction = row.get(pred_col, "N/A")
+    st.markdown(
+        f"**Model Prediction:** <span style='background-color: #fff59d;'>{prediction}</span>",
+        unsafe_allow_html=True
+    )
+
     cols = st.columns([1, 1, 2])
     with cols[0]:
         if st.button("✅ Active Milling", key=f"active_{idx}"):
@@ -49,7 +58,7 @@ for idx, row in df.iterrows():
 # 5️⃣ Update DataFrame & show summary
 df[label_col] = st.session_state.labels
 st.write("### Labeled Data Summary")
-st.dataframe(df[["Description", label_col]])
+st.dataframe(df[["Description", pred_col, label_col]])
 
 # 6️⃣ Download labeled CSV
 # Construct download filename based on original filename
